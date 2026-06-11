@@ -2,6 +2,18 @@
 
 FastAPI + Vue 3 实现的驾校约车系统，包含学员预约练车时段、教练管理、课时统计和取消规则校验。项目按前后端模块拆分，方便继续扩展数据库、认证、排班和支付等能力。
 
+## 服务地址一览
+
+无论使用 Docker Compose 还是本地开发启动，访问地址统一如下：
+
+| 服务 | 地址 | 说明 |
+| --- | --- | --- |
+| 前端 | http://127.0.0.1:5173 | Vue 3 管理界面 |
+| 后端 API | http://127.0.0.1:8000/api | FastAPI 接口根路径 |
+| 接口文档（Swagger） | http://127.0.0.1:8000/docs | 交互式 API 文档 |
+| 接口文档（ReDoc） | http://127.0.0.1:8000/redoc | 另一种风格的 API 文档 |
+| 健康检查 | http://127.0.0.1:8000/api/health | 后端服务存活检测 |
+
 ## 功能
 
 - 学员管理：新增学员、查看剩余课时
@@ -46,11 +58,7 @@ FastAPI + Vue 3 实现的驾校约车系统，包含学员预约练车时段、�
 docker compose up --build
 ```
 
-启动后访问：
-
-- 前端：http://127.0.0.1:15173
-- 后端健康检查：http://127.0.0.1:18000/api/health
-- API 文档：http://127.0.0.1:18000/docs
+启动完成后直接访问上方「服务地址一览」中的地址即可。
 
 ## 本地开发
 
@@ -59,7 +67,8 @@ docker compose up --build
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+# Windows:     .venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
@@ -69,8 +78,10 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```bash
 cd frontend
 npm install
-npm run dev -- --host 127.0.0.1 --port 5173
+npm run dev
 ```
+
+前后端都启动后，访问上方「服务地址一览」中的地址即可。
 
 ## 说明
 
